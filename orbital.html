@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a12">
+    <title>Orbits, on the edge | OpenScientific</title>
+    <meta name="description" content="Build an orbital system in your browser. Place bodies, set their mass and velocity, and discover how a tiny change can create a different future.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=Outfit:wght@300;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/simulations.css">
+    <link rel="stylesheet" href="css/orbital-sim.css">
+</head>
+<body class="simulations-page">
+    <div class="app-container">
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="nav-content">
+                <a href="index.html" class="logo" aria-label="OpenScientific home">
+                    <i class="fa-solid fa-atom" aria-hidden="true"></i> Open<span class="highlight">Scientific</span>
+                </a>
+                <ul class="nav-links" id="site-navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="simulations.html" class="active" aria-current="location">Simulations</a></li>
+                </ul>
+            </div>
+        </nav>
+        <main class="simulations-main">
+            <a class="simulation-back" href="simulations.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All simulations</a>
+            <header class="simulation-heading">
+                <span class="badge">Physics · Gravity &amp; chaos</span>
+                <h1>Orbits, on the edge.</h1>
+                <p>A few bodies. One simple law. Place a mass, give it a velocity, and see how a tiny change can rewrite the future.</p>
+            </header>
+            <div id="orbital-demo"></div>
+            <noscript><p>Please enable JavaScript to run this interactive experiment.</p></noscript>
+            <section class="simulation-notes" aria-label="About this experiment">
+                <div><h2>Build a little universe.</h2><p>Choose a mass, then click to place it. Drag in the direction you want it to travel; a longer arrow means a faster launch. Click an existing body to edit it. Press Run and let gravity take over.</p></div>
+                <div><h2>Almost the same. Eventually, worlds apart.</h2><p>Enable the offset copy to compare two nearly identical starting points. Try Three-body chaos, then the calmer Binary orbit. Separation need not grow steadily: close encounters can amplify a tiny difference.</p></div>
+            </section>
+            <details class="orbital-model">
+                <summary>The physics behind the paths</summary>
+                <p>Every body attracts every other with softened Newtonian gravity in a plane. Positions, masses, and time use dimensionless simulation units, with G = 1. There are no walls, friction, fixed stars, or collision mergers. Bodies can pass through each other or leave the view; their glowing sizes are visual markers.</p>
+                <p>The acceleration from body j is <code>a = G mⱼ r / (|r|² + ε²)³ᐟ²</code>, with ε = 0.06. Softening limits the force at very small distances and changes the dynamics of close encounters. A velocity-Verlet integrator uses smaller steps when bodies pass close together. Energy drift measures numerical error; it is separate from the difference between the two systems.</p>
+                <p>The comparison shifts the first body's x coordinate by +0.001 units and evolves both copies with identical time steps. Separation is the root-mean-square distance between matching bodies; growth is that distance divided by its initial value. It is an illustration of sensitivity, not a measured Lyapunov exponent or a guarantee that every arrangement is chaotic. <a href="https://academic.oup.com/mnras/article/425/2/1104/1188012" target="_blank" rel="noopener noreferrer">Read about gravitational softening ↗</a></p>
+                <p>Editing a body makes the current arrangement a new starting point at t = 0. Reset returns to that arrangement. Changing comparison mode rewinds it. Shift-drag or right-drag to pan; the canvas also supports arrow keys to pan and Space to run or pause. Coordinate controls support placement without a pointer. Trails retain the latest 900 samples; the chart shows the latest 300. On slower devices, dense encounters may run below the selected time scale to preserve accuracy.</p>
+            </details>
+        </main>
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Open<span class="highlight">Scientific</span></h3>
+                    <p>Illuminating the unknown.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="news.html">News</a>
+                    <a href="simulations.html">Simulations</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://x.com/LagrangianGod" aria-label="LagrangianGod on X"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zm-1.29 19.49h2.039L6.487 3.24H4.3z"/></svg></a>
+                    <a href="https://github.com/DrSubspace" aria-label="DrSubspace on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenScientific. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/orbital-physics.js"></script>
+    <script src="js/orbital-sim.js"></script>
+    <script>
+        const orbitalDemo = new OrbitalSimulation(document.getElementById('orbital-demo'));
+    </script>
+</body>
+</html>

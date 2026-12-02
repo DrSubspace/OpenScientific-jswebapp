@@ -14,6 +14,16 @@ The **Simulations** navigation tab opens `simulations.html`, the collection of i
 
 The temperature page uses the dependency-free Canvas component in `js/temperature-sim.js` and `css/temperature-sim.css`, with initial temperatures of 600 K and 40 K. The component's license is in `TEMPERATURE-LICENSE`. The experiment is public and can be linked directly.
 
+**Orbits, on the edge** opens at `orbital.html`. It runs directly in a browser with plain JavaScript and Canvas 2D; no build, packages, or backend are required. Open the HTML file directly or serve this directory with a static server. Fonts and navigation icons use the site's existing CDNs; the physics and controls work offline.
+
+- Click to place a body; drag in the direction of travel to set its velocity. Click an existing body to edit mass, speed, and angle. Coordinate inputs provide keyboard placement.
+- Run, pause, step, replay the last setup, or start with a binary orbit, planetary system, three-body encounter, or blank canvas. Up to 24 bodies are supported.
+- Compare an offset copy with the first body's x coordinate shifted by 0.001 units. Dashed trails, RMS separation, and a logarithmic history chart reveal divergence. Changing comparison mode rewinds the experiment.
+- Edits make the current arrangement the new initial state. Reset replays that state. Fit view finds escaping bodies; Shift-drag/right-drag pans. Canvas arrow keys pan and Space toggles playback.
+- The model uses dimensionless softened gravity (G = 1, ε = 0.06) and velocity Verlet with smaller steps near close encounters. Bodies do not collide or merge. The displayed energy drift measures integration error, not chaos. Both copies share the same time steps.
+
+The engine is in `js/orbital-physics.js`, the reusable UI is in `js/orbital-sim.js`, and scoped styles are in `css/orbital-sim.css`. Embed it by loading those files and calling `new OrbitalSimulation(container)`; call `.destroy()` when removing it. Verify the numerical model with `node --test tests/orbital-physics.test.cjs` from the project root.
+
 A responsive science and technology website with news and interactive simulations, built for GitHub Pages.
 
 ![OpenScientific Banner](https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200&h=300)

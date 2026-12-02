@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!simulations.length) container.textContent = 'New experiments will appear here as they are added.';
     } catch (error) {
         console.error(error);
+        // Keep built-in cards usable when opened directly from disk or offline.
+        if (container.querySelector('.simulation-card')) return;
         const message = document.createElement('p');
         message.textContent = 'The simulation list could not load. ';
         const link = document.createElement('a');

@@ -1,5 +1,15 @@
 [
     {
+        "id": "orbital",
+        "title": "Orbits, on the edge.",
+        "description": "Build your own orbital system. Place bodies, choose their mass and velocity, and watch nearly identical universes drift into different futures.",
+        "category": "Physics · Gravity & chaos",
+        "date": "2026-12-02",
+        "url": "orbital.html",
+        "image": "images/orbital-preview.svg",
+        "imageAlt": "Cyan, peach, and violet bodies tracing looping gravitational paths, with a dashed offset trajectory"
+    },
+    {
         "id": "temperature",
         "title": "Temperature, in motion.",
         "description": "Explore how particle motion gives rise to temperature. Set two gases to different temperatures, open the connection, and watch them exchange energy.",

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320" fill="none">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#1b1b33"/><stop offset="1" stop-color="#0b0d18"/></radialGradient>
+    <radialGradient id="cyan"><stop stop-color="#00e5f2" stop-opacity=".3"/><stop offset="1" stop-color="#00e5f2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach"><stop stop-color="#ffae87" stop-opacity=".3"/><stop offset="1" stop-color="#ffae87" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet"><stop stop-color="#b19aff" stop-opacity=".3"/><stop offset="1" stop-color="#b19aff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#fff" stroke-opacity=".035"/></pattern>
+    <linearGradient id="trail"><stop stop-color="#00e5f2" stop-opacity=".08"/><stop offset="1" stop-color="#00e5f2"/></linearGradient>
+  </defs>
+  <rect width="520" height="320" rx="15" fill="url(#bg)"/>
+  <rect width="520" height="320" rx="15" fill="url(#grid)"/>
+  <path d="M64 247C126 259 193 250 240 201C318 120 302 59 239 60C174 61 138 153 176 202C215 253 325 257 367 197C399 151 354 107 309 128C270 147 294 210 346 205" stroke="url(#trail)" stroke-width="1.7"/>
+  <path d="M456 75C415 85 362 109 334 154C304 203 322 256 277 269C231 282 189 243 205 195C223 140 302 151 301 196C299 235 231 226 247 185C263 148 321 91 389 105" stroke="#ffae87" stroke-width="1.5" stroke-opacity=".75"/>
+  <path d="M102 95C162 37 278 29 311 89C343 148 228 157 220 115C213 77 276 68 283 111C291 161 213 243 126 225" stroke="#b19aff" stroke-width="1.5" stroke-opacity=".85"/>
+  <path d="M65 249C129 260 193 250 241 200C319 122 300 58 238 61C171 65 137 155 178 204C217 252 332 257 373 192C405 142 365 91 322 106C278 121 290 181 337 182" stroke="#c5a7ff" stroke-dasharray="4 6" stroke-opacity=".6"/>
+  <circle cx="346" cy="205" r="36" fill="url(#cyan)"/><circle cx="346" cy="205" r="7" fill="#00e5f2"/><circle cx="344" cy="203" r="2" fill="#c3fbff"/>
+  <circle cx="389" cy="105" r="40" fill="url(#peach)"/><circle cx="389" cy="105" r="9" fill="#ffae87"/><circle cx="386" cy="102" r="2.5" fill="#ffe5d7"/>
+  <circle cx="126" cy="225" r="36" fill="url(#violet)"/><circle cx="126" cy="225" r="8" fill="#b19aff"/><circle cx="124" cy="223" r="2" fill="#e8dfff"/>
+  <circle cx="337" cy="182" r="10" stroke="#c5a7ff" stroke-dasharray="3 3"/>
+  <path d="M254 160H266M260 154V166" stroke="#c5c5ed" stroke-opacity=".25"/>
+  <g font-family="Inter,Arial,sans-serif" font-size="10" letter-spacing="1.5"><text x="24" y="28" fill="#a0a0b0">THREE BODIES. TWO FUTURES.</text><text x="361" y="222" fill="#00e5f2">01</text><text x="407" y="102" fill="#ffae87">02</text><text x="99" y="248" fill="#b19aff">03</text></g>
+</svg>

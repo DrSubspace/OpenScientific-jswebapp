@@ -1,5 +1,15 @@
 [
     {
+        "id": "orbital-explorer",
+        "title": "Orbital Explorer",
+        "description": "Follow 20 satellites launched by Rocket Lab. Select a spacecraft, trace its path across Earth, and speed up time to see where it travels next.",
+        "category": "Space · Satellite tracking",
+        "date": "2026-12-17",
+        "url": "orbital-explorer.html",
+        "image": "images/orbital-explorer-preview.jpg",
+        "imageAlt": "PREFIRE-1 and its orbital path over the sunlit Earth"
+    },
+    {
         "id": "orbital",
         "title": "Orbits, on the edge.",
         "description": "Build your own orbital system. Place bodies, choose their mass and velocity, and watch nearly identical universes drift into different futures.",

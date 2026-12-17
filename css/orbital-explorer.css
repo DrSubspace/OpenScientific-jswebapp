@@ -1,0 +1,1092 @@
+@font-face {
+  font-family: ExplorerInter;
+  src: url('../fonts/explorer-inter.woff2') format('woff2');
+  font-display: swap;
+}
+.simulations-main.explorer-page {
+  --nav-space: 110px;
+  width: min(95%, 1480px);
+  padding-top: var(--nav-space);
+}
+.explorer-page .simulation-notes {
+  max-width: 1100px;
+  margin: 38px auto 0;
+}
+.explorer-page .simulation-notes a {
+  color: var(--primary);
+}
+#explorer {
+  scroll-margin-top: var(--nav-space);
+  overflow: clip;
+  border: 1px solid #242e3e;
+  border-radius: var(--radius-lg);
+}
+#explorer .simulation-back {
+  margin: 0;
+  font-size: 17px;
+  padding: 5px;
+}
+#explorer #loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #060c17;
+  padding: 30px;
+  color: #c6d8ee;
+  text-align: center;
+  line-height: 1.6;
+}
+#explorer #warning {
+  max-width: calc(100% - 80px);
+}
+#explorer #mode {
+  white-space: nowrap;
+}
+#explorer #workspace {
+  min-width: 0;
+}
+#explorer #workspace > * {
+  min-width: 0;
+}
+#explorer #feedback {
+  font-size: 12px;
+}
+
+#explorer {
+  color-scheme: dark;
+  --bg: #0c121d;
+  --line: #242e3e;
+  --muted: #9caac0;
+  --cyan: #5ee4fc;
+  --selected: var(--cyan);
+  --pad: clamp(15px, 1.4vw, 22px);
+}
+#explorer * {
+  box-sizing: border-box;
+}
+#explorer {
+  margin: 0;
+  background: #050913;
+  color: #eff4fc;
+  font:
+    14px ExplorerInter,
+    Arial,
+    sans-serif;
+  height: clamp(586px, calc(100dvh - 130px), 960px);
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr) 64px;
+  font-variant-numeric: tabular-nums;
+}
+#explorer button,
+#explorer input,
+#explorer select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+#explorer button,
+#explorer select,
+#explorer label:has(input[type='checkbox']),
+#explorer input[type='checkbox'] {
+  cursor: pointer;
+}
+#explorer button,
+#explorer header,
+#explorer h2,
+#explorer .name,
+#explorer .search,
+#explorer .filters,
+#explorer .filters label,
+#explorer #display label,
+#explorer footer,
+#explorer #rates,
+#explorer #playback,
+#explorer .metric,
+#explorer .hint,
+#explorer .refresh {
+  display: flex;
+  align-items: center;
+}
+#explorer button {
+  justify-content: center;
+  gap: 9px;
+  border-radius: 8px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+#explorer button:hover {
+  background: #202c3e;
+  color: white;
+}
+#explorer :focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+#explorer svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+#explorer h2,
+#explorer h3 {
+  font-family: inherit;
+}
+#explorer header,
+#explorer footer,
+#explorer aside {
+  background: var(--bg);
+}
+#explorer header {
+  padding: 0 20px;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#explorer h1 {
+  font-size: 23px;
+  color: white;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+#explorer .space {
+  flex: 1;
+}
+#explorer #clock {
+  font-size: 14px;
+  font-weight: 520;
+  white-space: nowrap;
+}
+#explorer #clock span {
+  color: var(--muted);
+  margin-right: 18px;
+  font-size: 13px;
+}
+#explorer #mode {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #57e4af;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#explorer #mode:before,
+#explorer #dot,
+#explorer .pin {
+  content: '';
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 11px currentColor;
+  display: inline-block;
+}
+#explorer #mode.sim {
+  color: #facc86;
+}
+#explorer .square,
+#explorer #zoom button,
+#explorer #locate {
+  width: 36px;
+  height: 36px;
+  color: #c1cde0;
+}
+#explorer .square svg {
+  width: 20px;
+  height: 20px;
+}
+#explorer #workspace {
+  display: grid;
+  grid-template-columns: clamp(238px, 19vw, 290px) minmax(0, 1fr) clamp(266px, 21vw, 315px);
+  min-height: 0;
+}
+#explorer aside {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: 28px var(--pad) 20px;
+}
+#explorer #catalog {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#explorer #catalog > * {
+  flex-shrink: 0;
+}
+#explorer #catalog #sats,
+#explorer #empty {
+  flex: 1 1 auto;
+  min-height: 110px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #394b62 transparent;
+  padding-right: 4px;
+}
+#explorer #sats .sat {
+  padding: 10px 9px;
+  margin: 2px 0;
+  gap: 9px;
+}
+#explorer #sats .sat strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#explorer #sats .sat i {
+  flex: none;
+}
+#explorer #launch {
+  display: inline-block;
+  margin-top: 11px;
+  color: var(--selected);
+  font-weight: 590;
+  line-height: 1.45;
+  font-size: 13px;
+  text-decoration: none;
+}
+#explorer #description {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #bbc9da;
+  margin: 6px 0 13px;
+}
+#explorer #description a {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: none;
+}
+#explorer #launch:hover,
+#explorer #description a:hover {
+  text-decoration: underline;
+}
+#explorer #scope {
+  font-size: 11px;
+  letter-spacing: 0;
+  color: #c5d8e9;
+  background: #151f2e;
+  border: 1px solid #2f4057;
+  padding: 4px 5px;
+  border-radius: 6px;
+  appearance: auto;
+  width: auto;
+  cursor: pointer;
+}
+#explorer #epochs {
+  max-height: 28vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#explorer #name {
+  font-size: clamp(17px, 1.47vw, 23px);
+}
+#explorer h2 {
+  font-size: 11.5px;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+  color: #acbbcf;
+  line-height: 18px;
+  font-weight: 650;
+  justify-content: space-between;
+}
+#explorer #count {
+  background: #1b2637;
+  color: #c6d3e8;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 1px 7px;
+  letter-spacing: 0;
+}
+#explorer .search,
+#explorer .filters label,
+#explorer .square:not(header *, dialog *),
+#explorer #zoom {
+  background: #111a28;
+  border: 1px solid #29364a;
+  border-radius: 8px;
+}
+#explorer .search {
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 19px 0 10px;
+  color: #8495af;
+}
+#explorer .search:focus-within {
+  border-color: var(--cyan);
+}
+#explorer .search input {
+  outline: 0;
+  width: 100%;
+  color: white;
+  font-size: 13px;
+}
+#explorer .search input::placeholder {
+  color: #8494ac;
+}
+#explorer .filters {
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#explorer .filters label {
+  width: 50%;
+  min-width: 0;
+  position: relative;
+}
+#explorer select {
+  appearance: none;
+  font-size: 12px;
+  padding: 9px 20px 9px 11px;
+  width: 100%;
+  color: #ced8ea;
+}
+#explorer select option {
+  background: var(--bg);
+}
+#explorer .filters svg {
+  position: absolute;
+  right: 8px;
+  width: 14px;
+  pointer-events: none;
+  color: var(--muted);
+}
+#explorer .sat {
+  width: 100%;
+  border: 1px solid transparent;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 14px 12px;
+  margin: 5px 0;
+}
+#explorer .sat.active {
+  background: color-mix(in srgb, var(--c) 9%, var(--bg));
+  border-color: color-mix(in srgb, var(--c) 52%, var(--bg));
+}
+#explorer .sat svg {
+  color: var(--c);
+  width: 23px;
+  height: 23px;
+}
+#explorer .sat strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+#explorer small,
+#explorer .sat span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+#explorer .sat span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+#explorer .sat i {
+  margin-left: auto;
+  color: var(--c);
+  width: 7px;
+  height: 7px;
+  box-shadow: none;
+}
+#explorer #empty {
+  color: var(--muted);
+  line-height: 2;
+}
+#explorer #clear,
+#explorer a {
+  color: var(--cyan);
+}
+#explorer aside section {
+  padding-top: 25px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+#explorer #display h2 {
+  margin-bottom: 13px;
+}
+#explorer #fold {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  gap: 4px;
+  padding: 4px 0;
+}
+#explorer #fold svg {
+  width: 14px;
+}
+#explorer #display.folded #fold svg {
+  transform: rotate(180deg);
+}
+#explorer #display.folded h2 {
+  margin-bottom: 0;
+}
+#explorer #display.folded label {
+  display: none;
+}
+#explorer #sats .sat:hover:not(.active) {
+  background: #172335;
+}
+#explorer #sats .sat span {
+  font-weight: 450;
+}
+#explorer #display label {
+  gap: 10px;
+  height: clamp(31px, 4vh, 39px);
+  font-size: 13px;
+  color: #dee6f4;
+}
+#explorer #display svg,
+#explorer #source svg {
+  color: var(--muted);
+}
+#explorer input[type='checkbox'] {
+  appearance: none;
+  margin: 0 0 0 auto;
+  width: 32px;
+  height: 18px;
+  background: #344157;
+  border-radius: 12px;
+  padding: 3px;
+}
+#explorer input[type='checkbox']:before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  display: block;
+  background: #bdc8d9;
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+#explorer input:checked {
+  background: var(--cyan);
+}
+#explorer input:checked:before {
+  transform: translateX(14px);
+  background: #08202c;
+}
+#explorer #stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #02050c;
+}
+#explorer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#explorer canvas:active {
+  cursor: grabbing;
+}
+#explorer #expand,
+#explorer #zoom,
+#explorer .hint,
+#explorer #warning,
+#explorer .tag {
+  position: absolute;
+}
+#explorer #expand {
+  right: 20px;
+  top: 20px;
+}
+#explorer #zoom {
+  right: 20px;
+  bottom: 20px;
+}
+#explorer #zoom button + button {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+#explorer .hint {
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #99a9bf;
+  white-space: nowrap;
+  gap: 8px;
+  pointer-events: none;
+  text-shadow: 0 1px 5px black;
+}
+#explorer .hint svg {
+  width: 15px;
+}
+#explorer #warning {
+  top: 18px;
+  left: 16px;
+  color: #ffd181;
+  font-size: 12px;
+  background: #151621e0;
+  padding: 7px;
+  border-radius: 6px;
+}
+#explorer .tag {
+  font-size: 11.5px;
+  letter-spacing: 0.45px;
+  color: var(--c);
+  font-weight: 650;
+  padding: 6px 9px;
+  background: #071020ed;
+  border: 1px solid color-mix(in srgb, var(--c) 58%, #000);
+  border-radius: 5px;
+  box-shadow: 0 3px 14px #0006;
+  white-space: nowrap;
+}
+#explorer .tag.far {
+  border-style: dashed;
+  color: #d1dae7;
+}
+#explorer #detail {
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#explorer #detail.no-match > * {
+  display: none;
+}
+#explorer #detail.no-match:before {
+  content: 'No matching spacecraft';
+  color: var(--muted);
+}
+#explorer .name {
+  gap: 11px;
+}
+#explorer #dot {
+  color: var(--selected);
+  width: 9px;
+  height: 9px;
+}
+#explorer h3 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  font-weight: 620;
+}
+#explorer #locate {
+  margin-left: auto;
+  width: 31px;
+  height: 31px;
+}
+#explorer #locate svg {
+  width: 21px;
+  height: 21px;
+}
+#explorer .muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 0 20px;
+}
+#explorer .muted span {
+  margin: 0 3px;
+}
+#explorer .metric {
+  margin-top: clamp(14px, 2.7vh, 32px);
+  gap: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+#explorer .metric svg {
+  width: 19px;
+  height: 19px;
+  color: var(--selected);
+}
+#explorer .metric:nth-child(4) svg {
+  transform: rotate(90deg);
+}
+#explorer output {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.45px;
+  font-weight: 530;
+  color: white;
+  margin-top: 4px;
+}
+#explorer output span {
+  font-size: 14px;
+  color: #b2c1d5;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+#explorer dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px 4px;
+  font-size: 12.5px;
+  margin: 20px 0 24px;
+}
+#explorer dt {
+  color: var(--muted);
+}
+#explorer dd {
+  text-align: right;
+}
+#explorer #source {
+  margin-top: auto;
+  flex-shrink: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-top: 17px;
+  justify-content: start;
+  color: var(--muted);
+  font-size: 12px;
+}
+#explorer #source svg {
+  width: 15px;
+}
+#explorer #source svg:last-child {
+  margin-left: auto;
+}
+#explorer footer {
+  justify-content: center;
+  gap: 32px;
+  border-top: 1px solid var(--line);
+}
+#explorer #playback {
+  gap: 10px;
+}
+#explorer #playback button {
+  width: 36px;
+  height: 36px;
+  color: #c2d0e3;
+}
+#explorer #playback svg {
+  fill: currentColor;
+  width: 17px;
+}
+#explorer #playback #pause {
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #051925;
+  width: 40px;
+  height: 40px;
+}
+#explorer #pause:not(.paused) svg:last-child,
+#explorer #pause.paused svg:first-child {
+  display: none;
+}
+#explorer #rates {
+  gap: 4px;
+  border-inline: 1px solid #2c3749;
+  padding: 0 30px;
+}
+#explorer #rates button,
+#explorer #live {
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 570;
+  color: #b4c1d6;
+}
+#explorer #rates .active {
+  background: #19394a;
+  color: var(--cyan);
+}
+#explorer #live {
+  border: 1px solid #335568;
+  color: var(--cyan);
+}
+#explorer #live.live {
+  border-color: #2b3a4e;
+  color: #d3dcec;
+}
+#explorer #live svg {
+  color: var(--cyan);
+}
+#explorer dialog {
+  margin: auto;
+  background: #101927;
+  color: #e0e8f6;
+  max-width: min(470px, 94vw);
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #334055;
+  line-height: 1.6;
+  font-size: 13px;
+}
+#explorer dialog p {
+  margin: 14px 0;
+  color: #bcc9db;
+}
+#explorer dialog form {
+  float: right;
+}
+#explorer dialog::backdrop {
+  background: #000b;
+}
+#explorer #epochs {
+  color: var(--cyan);
+  white-space: pre-line;
+}
+#explorer .refresh {
+  gap: 20px;
+}
+#explorer #upload {
+  background: #24394d;
+  padding: 7px 12px;
+}
+#explorer #workspace.expanded {
+  grid-template-columns: 1fr;
+}
+#explorer #workspace.expanded aside {
+  display: none;
+}
+#explorer [hidden] {
+  display: none !important;
+}
+@media (max-height: 815px) {
+  #explorer {
+    grid-template-rows: 54px minmax(0, 1fr) 56px;
+  }
+  #explorer aside {
+    padding-block: 18px;
+  }
+  #explorer aside section {
+    margin-top: 17px;
+    padding-top: 17px;
+  }
+  #explorer .metric {
+    margin-top: 13px;
+  }
+  #explorer output {
+    font-size: 19px;
+  }
+  #explorer dl {
+    gap: 11px 4px;
+    margin-block: 14px;
+  }
+  #explorer #source {
+    padding-top: 10px;
+  }
+  #explorer #display label {
+    height: clamp(28px, 4vh, 33px);
+  }
+  #explorer #catalog .sat {
+    padding-block: 10px;
+  }
+  #explorer #catalog .filters {
+    margin-bottom: 12px;
+  }
+  #explorer #display h2 {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 980px) {
+  #explorer #workspace {
+    grid-template-columns: 213px minmax(0, 1fr) 235px;
+  }
+  #explorer {
+    --pad: 13px;
+  }
+  #explorer #clock span {
+    display: none;
+  }
+  #explorer .hint {
+    display: none;
+  }
+  #explorer .sat {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  #explorer dl {
+    font-size: 11.5px;
+  }
+}
+@media (min-width: 781px) {
+  #explorer #detail section {
+    padding-top: clamp(12px, 1.7vh, 21px);
+    margin-top: clamp(12px, 1.7vh, 21px);
+  }
+  #explorer #detail .metric {
+    margin-top: clamp(10px, 1.7vh, 20px);
+  }
+  #explorer #details dl {
+    margin: 12px 0 16px;
+    gap: clamp(7px, 1.25vh, 13px) 4px;
+  }
+  #explorer #display {
+    margin-top: 15px;
+    padding-top: 14px;
+  }
+  #explorer #catalog .filters {
+    margin-bottom: 11px;
+  }
+}
+@media (min-width: 781px) and (max-height: 900px) {
+  #explorer #sats .sat {
+    padding-block: 5px;
+  }
+  #explorer #sats .sat span {
+    display: none;
+  }
+  #explorer #sats .sat svg {
+    width: 20px;
+    height: 20px;
+  }
+  #explorer #display {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  #explorer #catalog {
+    padding-block: 14px;
+  }
+  #explorer #display label {
+    height: clamp(26px, 3.7vh, 33px);
+  }
+  #explorer #catalog .search {
+    margin-top: 12px;
+  }
+  #explorer #telemetry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 7px;
+  }
+  #explorer #telemetry h2 {
+    grid-column: span 2;
+  }
+  #explorer #telemetry .metric svg {
+    display: none;
+  }
+  #explorer #telemetry output {
+    font-size: 16px;
+  }
+  #explorer #telemetry output span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 780px) {
+  #explorer {
+    display: block;
+    height: auto;
+  }
+  #explorer header {
+    height: 57px;
+    padding: 0 12px;
+    gap: 12px;
+  }
+  #explorer h1 {
+    font-size: 18px;
+  }
+  #explorer .simulation-back {
+    display: none;
+  }
+  #explorer #mode {
+    font-size: 9px;
+  }
+  #explorer #clock {
+    font-size: 11px;
+  }
+  #explorer #info {
+    width: 20px;
+  }
+  #explorer #workspace,
+  #explorer #workspace.expanded {
+    display: flex;
+    flex-direction: column;
+  }
+  #explorer #stage {
+    order: -1;
+    height: 46dvh;
+    min-height: 285px;
+  }
+  #explorer #workspace.expanded #stage {
+    height: calc(100dvh - var(--nav-space) - 118px);
+  }
+  #explorer #expand,
+  #explorer #zoom {
+    right: 9px;
+  }
+  #explorer #expand {
+    top: 9px;
+  }
+  #explorer #zoom {
+    bottom: 9px;
+  }
+  #explorer #catalog,
+  #explorer #detail {
+    padding: 14px 16px;
+    border: 0;
+  }
+  #explorer #catalog {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px 12px;
+    overflow: visible;
+  }
+  #explorer #catalog > h2 {
+    display: none;
+  }
+  #explorer .search,
+  #explorer #catalog .filters {
+    margin: 0;
+    gap: 5px;
+  }
+  #explorer .search {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  #explorer .filters select {
+    font-size: 11px;
+    padding: 8px 12px 8px 5px;
+  }
+  #explorer .filters svg {
+    right: 4px;
+    width: 10px;
+  }
+  #explorer #catalog #sats,
+  #explorer #empty {
+    display: flex;
+    grid-column: 1/-1;
+    min-height: 0;
+    overflow: auto;
+    gap: 6px;
+    padding: 0 0 4px;
+  }
+  #explorer #sats .sat {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 7px 10px;
+  }
+  #explorer #sats .sat i,
+  #explorer #sats .sat svg {
+    display: none;
+  }
+  #explorer #display,
+  #explorer #telemetry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+  #explorer #display {
+    grid-column: 1/-1;
+    margin: 0;
+    padding: 8px 2px 0;
+    gap: 1px 15px;
+  }
+  #explorer #display h2 {
+    margin-bottom: 2px;
+  }
+  #explorer #display label {
+    gap: 6px;
+    font-size: 12px;
+    height: 36px;
+  }
+  #explorer #display input {
+    flex-shrink: 0;
+  }
+  #explorer #display h2,
+  #explorer #telemetry h2 {
+    grid-column: 1/-1;
+  }
+  #explorer .sat {
+    margin: 0;
+    padding: 10px;
+  }
+  #explorer #telemetry {
+    padding: 14px 0 0;
+  }
+  #explorer .metric {
+    margin-top: 8px;
+    gap: 9px;
+  }
+  #explorer output {
+    font-size: 18px;
+  }
+  #explorer footer {
+    position: sticky;
+    bottom: 0;
+    gap: 6px;
+    height: 59px;
+    z-index: 2;
+  }
+  #explorer #rates,
+  #explorer #playback {
+    padding: 0;
+    gap: 0;
+  }
+  #explorer #rates button,
+  #explorer #live {
+    font-size: 11px;
+    padding: 8px;
+  }
+  #explorer #playback button,
+  #explorer #playback #pause {
+    width: 30px;
+    height: 30px;
+  }
+  #explorer #live svg {
+    display: none;
+  }
+  #explorer #workspace.expanded #catalog {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  #explorer #display svg {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .simulations-main.explorer-page {
+    --nav-space: 152px;
+  }
+  #explorer {
+    border-radius: 16px;
+  }
+  #explorer header {
+    gap: 8px;
+  }
+  #explorer #display label {
+    font-size: 11px;
+  }
+  #explorer #rates button,
+  #explorer #live {
+    padding: 8px 6px;
+  }
+  #explorer .metric {
+    gap: 6px;
+  }
+  #explorer #telemetry output {
+    font-size: 16px;
+  }
+}
+@media (max-width: 390px) {
+  #explorer header {
+    gap: 5px;
+    padding: 0 9px;
+  }
+  #explorer h1 {
+    font-size: 16px;
+  }
+  #explorer #mode:before {
+    display: none;
+  }
+  #explorer #live,
+  #explorer #rates button {
+    padding: 8px 4px;
+  }
+  #explorer #display svg,
+  #explorer .metric svg {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  #explorer #mode {
+    display: none;
+  }
+  #explorer #playback button,
+  #explorer #playback #pause {
+    width: 26px;
+    height: 26px;
+  }
+}

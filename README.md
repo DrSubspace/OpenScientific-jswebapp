@@ -14,6 +14,13 @@ The **Simulations** navigation tab opens `simulations.html`, the collection of i
 
 The temperature page uses the dependency-free Canvas component in `js/temperature-sim.js` and `css/temperature-sim.css`, with initial temperatures of 600 K and 40 K. The component's license is in `TEMPERATURE-LICENSE`. The experiment is public and can be linked directly.
 
+**Orbital Explorer** opens at [orbital-explorer.html](orbital-explorer.html). Serve this directory over HTTP to run it locally. The browser reads three static files under [data/orbital-explorer](data/orbital-explorer) once at page load.
+
+- [satellites.csv](data/orbital-explorer/satellites.csv) holds the latest saved CelesTrak GP elements. Keep the header, UTC epochs and one row per catalog ID. The reader matches both NORAD catalog numbers and international designators.
+- [catalog.json](data/orbital-explorer/catalog.json) holds the mission details and [iers.json](data/orbital-explorer/iers.json) contains daily Earth orientation values. Each row gives MJD, x and y polar motion in arcseconds, UT1 minus UTC in seconds, and the observation or prediction flag.
+- The browser calculates positions with SGP4, Earth rotation and WGS84. The clock follows UTC inside a seven-day window around the selected satellite’s epoch. Older snapshots open in replay mode. A manual CSV import lasts only until reload.
+- Run the model checks with node --test tests/orbital-explorer.test.cjs. [Credits and licenses](orbital-explorer-credits.txt) cover the images, icons, font, data and propagation library.
+
 **Orbits, on the edge** opens at `orbital.html`. It runs directly in a browser with plain JavaScript and Canvas 2D; no build, packages, or backend are required. Open the HTML file directly or serve this directory with a static server. Fonts and navigation icons use the site's existing CDNs; the physics and controls work offline.
 
 - Click to place a body; drag in the direction of travel to set its velocity. Click an existing body to edit mass, speed, and angle. Coordinate inputs provide keyboard placement.

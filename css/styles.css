@@ -724,8 +724,25 @@ h3,
 .news-search-controls input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .section-back { display: inline-block; color: var(--primary); margin-bottom: 24px; }
 
-/* Keep the historical Riemann portrait intact in landscape article previews. */
+/* Keep archival photographs intact in article previews. */
+.app-container img[src$="edsac-ii-1959.jpg"],
 .app-container img[src$="bernhard-riemann-1863.jpg"] {
     object-fit: contain;
     background: var(--bg-card);
+}
+
+.hero-image img[src$="edsac-ii-1959.jpg"] {
+    aspect-ratio: auto;
+}
+
+.hero:has(img[src$="edsac-ii-1959.jpg"]) h1 {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    text-wrap: balance;
+}
+
+.article-featured-image:has(img[src$="edsac-ii-1959.jpg"]) {
+    max-width: 627px;
+    height: auto;
+    aspect-ratio: 627 / 512;
+    margin-inline: auto;
 }
